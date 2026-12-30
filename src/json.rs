@@ -26,9 +26,8 @@ use tokio_util::io::SyncIoBridge;
 /// 2. Impose additional restrictions on the input format, like requiring JSON Lines with no
 ///    possibility for pretty-printing
 ///
-/// For boi in particular, lifting the second restriction simplifies compatibility with Borg
-/// versions that don't implement `$BORG_JSON_INDENT` (v1.4.5+) without requiring the test harness
-/// to emulate Borg's splitting of pretty and non-pretty JSON between stdout and stderr.
+/// Lifting the second restriction simplifies compatibility with Borg versions < v1.4.5 that don't
+/// implement `$BORG_JSON_INDENT`, and also simplifies the integration test harness.
 pub struct JsonStream<T>(mpsc::UnboundedReceiver<serde_json::Result<T>>)
 where
     T: DeserializeOwned + Send + 'static;

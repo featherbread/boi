@@ -21,7 +21,7 @@ macro_rules! os_strs {
 }
 
 #[derive(clap::Args)]
-#[group(id = "snapshot_apfs")]
+#[group(id = "driver_apfs")]
 pub struct Args {
     /// Don't delete the Time Machine snapshot after the backup
     #[arg(long)]
@@ -80,10 +80,10 @@ impl super::BackupRoot for Snapshot {
 
 impl Snapshot {
     async fn create_and_mount(args: Args) -> Result<Self> {
-        // Apple is _very_ picky about handing out access to low-level APFS snapshot APIs; you must
+        // Apple is _very_ picky about handing out access to low-level APFS snapshot APIs. You must
         // notarize your binary with a special entitlement, disable SIP, or install a kext that
-        // selectively permits entitlements on non-notarized binaries. All out of the question for
-        // a side project.
+        // selectively permits entitlements on non-notarized binaries. I consider all of these out
+        // of the question for a side project.
         //
         // However, the `tmutil` CLI for Time Machine provides a safe, opinionated interface that
         // anyone can use to create and delete snapshots with a 24-hour TTL. Combined with some

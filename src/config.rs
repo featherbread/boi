@@ -130,7 +130,7 @@ impl Config {
         let have_set: HashSet<&str> = self.repos.keys().map(AsRef::as_ref).collect();
         let missing_set = &want_set - &have_set;
         if !missing_set.is_empty() {
-            die!("Requested unknown repos; what do I operate on?",);
+            die!("Requested unknown repos; what do I operate on?");
         }
 
         self.repos()
@@ -143,6 +143,7 @@ impl Config {
             "config loading should have failed with no repos defined"
         );
         if self.repos.len() == 1
+            // This always works, of course. Doing it this way avoids an unwrap().
             && let Some((name, repo)) = self.repos.first()
         {
             (name, repo)
@@ -201,7 +202,7 @@ pub enum Error {
 
     /// The config file isn't valid TOML. Note that `toml::de::Error` has an unusual multi-line
     /// `Display` impl that's best rendered with a blank line separating it from earlier text
-    /// (which the `Display` impl on this type does _not_ do).
+    /// (which this generated `Display` impl does _not_ do).
     #[error("{}", .0.message())]
     Parse(
         #[from]

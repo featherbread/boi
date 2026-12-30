@@ -38,11 +38,13 @@ pub struct IgnoreGuard {
 /// Ignore common termination signals until the [`IgnoreGuard`] is dropped.
 ///
 /// If multiple guards are created, signals remain ignored until all of them are dropped.
-/// If enough guards are created to overflow a `usize`, weird things may happen, so don't do that.
 ///
 /// # Panics
 ///
 /// `ignore` panics if it fails to initialize the required signal behavior.
+///
+/// Dropping the returned `IgnoreGuard` _may_ panic if the number of active guards has overflowed
+/// a `usize`.
 pub fn ignore() -> IgnoreGuard {
     setup();
     IGNORE_COUNT.fetch_add(1, Ordering::Relaxed);
